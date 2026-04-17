@@ -4,9 +4,10 @@ interface ToolbarProps {
   onReset: () => void
   onRevealAll: () => void
   onSave: () => void
+  onShare: () => void
 }
 
-export function Toolbar({ onReset, onRevealAll, onSave }: ToolbarProps) {
+export function Toolbar({ onReset, onRevealAll, onSave, onShare }: ToolbarProps) {
   const { isSequinized, toggleSettings } = useAppStore()
 
   const btn = (label: string, icon: React.ReactNode, onClick: () => void, disabled = false) => (
@@ -40,6 +41,7 @@ export function Toolbar({ onReset, onRevealAll, onSave }: ToolbarProps) {
       {/* 업로드 버튼은 ImageUploader가 트리거하므로 여기서는 레이블만 */}
       {btn('초기화', <IconReset />, onReset, !isSequinized)}
       {btn('전체공개', <IconReveal />, onRevealAll, !isSequinized)}
+      {btn('공유', <IconShare />, onShare, !isSequinized)}
       {btn('저장', <IconSave />, onSave, !isSequinized)}
       <div className="w-px h-8 bg-white/10 mx-1" />
       {btn('설정', <IconSettings />, toggleSettings)}
@@ -61,6 +63,18 @@ function IconReveal() {
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
       <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
       <circle cx="12" cy="12" r="3" />
+    </svg>
+  )
+}
+
+function IconShare() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <circle cx="18" cy="5" r="3" />
+      <circle cx="6" cy="12" r="3" />
+      <circle cx="18" cy="19" r="3" />
+      <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+      <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
     </svg>
   )
 }
